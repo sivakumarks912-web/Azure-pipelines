@@ -1,0 +1,22 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.10'
+  displayName: 'Install Python'
+
+- script: |
+    python --version
+    echo "Installing dependencies"
+    pip install flask
+  displayName: 'Install Packages'
+
+- script: |
+    echo "Running Python Application"
+    python app.py
+  displayName: 'Run Python Code'
